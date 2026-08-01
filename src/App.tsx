@@ -1,6 +1,7 @@
 import Courses from "./components/Courses";
 import CTA from "./components/CTA";
 import Features from "./components/Features";
+import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Pricing from "./components/Pricing";
@@ -34,9 +35,12 @@ const App = () => {
         {/* Pricing Section */}
         <Pricing />
 
-              {/* CTA / Newsletter Section */}
+        {/* CTA / Newsletter Section */}
         <CTA />
       </main>
+
+      {/* Footer */}
+      <Footer />
     </div>
   );
 };
