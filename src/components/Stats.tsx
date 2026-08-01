@@ -77,7 +77,7 @@ function AnimatedNumber({ value, suffix }: { value: number; suffix: string }) {
 
 const Stats = () => {
   return (
-    <section className="relative py-24 lg:py-32">
+    <section className="relative py-24 lg:py-32" >
       <div className="absolute inset-0 bg-linear-to-r from-primary/5 via-dark-800 to-accent-cyan/5" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

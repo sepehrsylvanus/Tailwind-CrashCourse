@@ -3,6 +3,7 @@ import Features from "./components/Features";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Stats from "./components/Stats";
+import Testimonials from "./components/Testimonials";
 
 const App = () => {
   return (
@@ -25,6 +26,9 @@ const App = () => {
 
              {/* Stats Section */}
         <Stats />
+
+        {/* Testimonials Section */}
+        <Testimonials />
 
 
       </main>
