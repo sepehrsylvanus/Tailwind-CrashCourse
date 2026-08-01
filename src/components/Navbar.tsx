@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Code2, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Button from "./ui/Button";
 
 const navLinks = [
@@ -14,6 +14,15 @@ const navLinks = [
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -33,7 +42,7 @@ const Navbar = () => {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "glass shadow-lg shadow-dark-900/50" : "bg-transparent"}`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 md:h-20">
@@ -87,54 +96,51 @@ const Navbar = () => {
         </div>
       </motion.nav>
 
-
       {/* Mobile Menu */}
-<AnimatePresence>
-    {isMobileMenuOpen && (
-     <motion.div
-         initial={{ opacity: 0, y: -10 }}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-     className="fixed inset-0 z-40 md:hidden"
-     >
-        <div
-        className="absolute inset-0 bg-dark-900/80 backdrop-blur-sm"
-        onClick={()=> setIsMobileMenuOpen(false)}
-        >
-            <motion.div
-                          initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="absolute top-16 left-4 right-4 glass rounded-2xl p-6 shadow-2xl"
-
+            className="fixed inset-0 z-40 md:hidden"
+          >
+            <div
+              className="absolute inset-0 bg-dark-900/80 backdrop-blur-sm"
+              onClick={() => setIsMobileMenuOpen(false)}
             >
-               <div className="flex flex-col gap-1">
-                 {navLinks.map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    className="px-4 py-3 text-base font-medium text-text-secondary hover:text-text-primary hover:bg-surface-light/30 rounded-xl transition-colors"
-                  >
-                    {link.name}
-                  </a>
-                ))}
-                </div> 
-                <div className="mt-4 pt-4 border-t border-surface-border flex flex-col gap-2">
-                    <Button variant="outline" size="md" className="w-full">
-                  Log In
-                </Button>
-                <Button variant="primary" size="md" className="w-full">
-                  Get Started
-                </Button> 
+              <motion.div
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                className="absolute top-16 left-4 right-4 glass rounded-2xl p-6 shadow-2xl"
+              >
+                <div className="flex flex-col gap-1">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      onClick={(e) => handleNavClick(e, link.href)}
+                      className="px-4 py-3 text-base font-medium text-text-secondary hover:text-text-primary hover:bg-surface-light/30 rounded-xl transition-colors"
+                    >
+                      {link.name}
+                    </a>
+                  ))}
                 </div>
-            </motion.div>
-        </div>
-     </motion.div>   
-    )}
-</AnimatePresence>
-
+                <div className="mt-4 pt-4 border-t border-surface-border flex flex-col gap-2">
+                  <Button variant="outline" size="md" className="w-full">
+                    Log In
+                  </Button>
+                  <Button variant="primary" size="md" className="w-full">
+                    Get Started
+                  </Button>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };
