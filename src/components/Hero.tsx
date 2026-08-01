@@ -27,7 +27,10 @@ const codeLines = [
 
 const Hero = () => {
   return (
-    <section>
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center pt-20 overflow-hidden"
+    >
       {/* Background Effects */}
       <div className="absolute inset-0 bg-grid-pattern" />
       <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/20 rounded-full blur-[128px] animate-pulse-glow" />
@@ -147,44 +150,43 @@ const Hero = () => {
 
               {/* Code Content */}
               <div className="p-6 font-mono text-sm leading-7 ">
-                {codeLines.map((line, i)=> (
-                    <motion.div
+                {codeLines.map((line, i) => (
+                  <motion.div
                     key={i}
-                                        initial={{ opacity: 0, x: -20 }}
+                    initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3, delay: 0.6 + i * 0.1 }}
                     className="flex"
-
-                    >
-                        <span className="w-8 text-right mr-6 text-text-muted/40 select-none">{i + 1}</span>
-                        <span style={{paddingLeft: `${line.indent * 1.5}rem`}}>
-                            {line.keyword && (
-                                <span className="text-purple-400">{line.text}</span>
-                            )}
-                            {!line.keyword && line.value && (
-                                <>
-                                <span className="text-sky-300">{line.text}</span>
-                                <span className="text-amber-300">{line.value}</span>
-                                {i < 5  && <span className="text-text-muted">,</span>}
-                                </>
-                            )}
-                            {line.rest !== undefined && (
-                                <span className="text-text-secondary">{line.rest}</span>
-                            )}
-                            {!line.keyword && !line.value && !line.rest && (
-                                <span className="text-text-secondary">{line.text}</span>
-                            )}
-                        </span>
-                    </motion.div>
+                  >
+                    <span className="w-8 text-right mr-6 text-text-muted/40 select-none">
+                      {i + 1}
+                    </span>
+                    <span style={{ paddingLeft: `${line.indent * 1.5}rem` }}>
+                      {line.keyword && (
+                        <span className="text-purple-400">{line.text}</span>
+                      )}
+                      {!line.keyword && line.value && (
+                        <>
+                          <span className="text-sky-300">{line.text}</span>
+                          <span className="text-amber-300">{line.value}</span>
+                          {i < 5 && <span className="text-text-muted">,</span>}
+                        </>
+                      )}
+                      {line.rest !== undefined && (
+                        <span className="text-text-secondary">{line.rest}</span>
+                      )}
+                      {!line.keyword && !line.value && !line.rest && (
+                        <span className="text-text-secondary">{line.text}</span>
+                      )}
+                    </span>
+                  </motion.div>
                 ))}
                 <motion.div
-                                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 0 }}
                   animate={{ opacity: [0, 1, 0] }}
                   transition={{ duration: 1, repeat: Infinity, delay: 1.8 }}
-
                   className="inline-block w-2.5 h-5 bg-primary-light ml-8 mt-1"
                 />
-
               </div>
             </div>
           </motion.div>
