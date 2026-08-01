@@ -1,3 +1,4 @@
+import Courses from "./components/Courses";
 import Features from "./components/Features";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
@@ -16,6 +17,9 @@ const App = () => {
 
         {/* Features Section */}
         <Features />
+
+        {/* Courses Section */}
+        <Courses />
       </main>
     </div>
   );
