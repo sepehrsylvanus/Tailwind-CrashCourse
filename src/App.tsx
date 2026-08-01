@@ -2,6 +2,7 @@ import Courses from "./components/Courses";
 import Features from "./components/Features";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
+import Pricing from "./components/Pricing";
 import Stats from "./components/Stats";
 import Testimonials from "./components/Testimonials";
 
@@ -23,14 +24,14 @@ const App = () => {
         {/* Courses Section */}
         <Courses />
 
-
-             {/* Stats Section */}
+        {/* Stats Section */}
         <Stats />
 
         {/* Testimonials Section */}
         <Testimonials />
 
-
+        {/* Pricing Section */}
+        <Pricing />
       </main>
     </div>
   );
